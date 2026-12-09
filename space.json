@@ -1,0 +1,9 @@
+{
+  "description": "An online studio for creating Roblox Shorts: visitors connect their own AI API key (BYOK), generate town-rule story scripts, and get scene-by-scene production tables and story.json exports for the Roblox Shorts render engine.",
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "Roblox Shorts Online",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "roblox-shorts-online"
+}

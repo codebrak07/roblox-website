@@ -1,0 +1,548 @@
+/* Creative OS design system — "Obsidian-first. Single accent.
+   Typography as structure. Space as premium." */
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: dark;
+  /* Creative OS tokens */
+  --bg: hsl(220, 8%, 7%);
+  --surface: hsl(220, 8%, 11%);
+  --elevated: hsl(220, 8%, 14%);
+  --border: hsl(220, 8%, 16%);
+  --border-strong: hsl(220, 5%, 30%);
+  --text: hsl(40, 20%, 96%);
+  --dim: hsl(220, 5%, 65%);
+  --muted: hsl(220, 5%, 40%);
+  --ghost: hsl(220, 5%, 20%);
+  --accent: hsl(40, 90%, 52%);
+  --on-accent: hsl(220, 8%, 7%);
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--elevated);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  --font-serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia,
+    "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+/* ---------- Loader: wordmark fills amber, exits in a circular reveal ---------- */
+@keyframes loader-fill {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes loader-exit {
+  from { clip-path: circle(150% at 50% 50%); }
+  to { clip-path: circle(0% at 50% 50%); }
+}
+.loader-fill {
+  animation: loader-fill 0.85s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+}
+.loader-exit {
+  animation: loader-exit 0.85s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+/* ---------- Hero: Apple-style word-by-word rise ---------- */
+@keyframes word-rise {
+  from { transform: translateY(110%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.word-rise {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+}
+.hero-live .word-rise {
+  animation: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes rise-in {
+  from { transform: translateY(28px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.hero-live .rise-late {
+  animation: rise-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Scroll reveals ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Marquee ---------- */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 36s linear infinite;
+}
+
+/* ---------- Phone mock scene ---------- */
+@keyframes lamp-flicker {
+  0%, 100% { opacity: 1; }
+  88% { opacity: 1; }
+  90% { opacity: 0.25; }
+  92% { opacity: 1; }
+  94% { opacity: 0.4; }
+  96% { opacity: 1; }
+}
+.lamp { animation: lamp-flicker 4.2s ease-in-out infinite; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.bob { animation: bob 1.6s ease-in-out infinite; }
+@keyframes shadow-breathe {
+  0%, 100% { transform: scaleY(1); opacity: 0.92; }
+  50% { transform: scaleY(1.04); opacity: 1; }
+}
+.shadow-figure {
+  transform-origin: bottom center;
+  animation: shadow-breathe 3.4s ease-in-out infinite;
+}
+@keyframes window-glow {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.55; }
+}
+.window-glow { animation: window-glow 5s ease-in-out infinite; }
+
+/* ---------- Connect shake / highlight when a key is missing ---------- */
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.shake { animation: shake-x 0.5s ease-in-out; }
+.connect-flash {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* ---------- Busy dots ---------- */
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.busy-dot { animation: dot-pulse 1s ease-in-out infinite; }
+
+/* ---------- Award motion pass: serif contrast, ivory beat, streetlight motif ---------- */
+.serif-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* Luminance oscillation: the one warm ivory section (Connect).
+   Scoped tokens so every existing var()-driven control inverts with it. */
+.ivory-section {
+  --bg: hsl(42, 52%, 90%);
+  --surface: hsl(42, 70%, 96%);
+  --elevated: hsl(42, 60%, 93%);
+  --border: hsl(40, 34%, 80%);
+  --border-strong: hsl(38, 28%, 58%);
+  --text: hsl(32, 28%, 10%);
+  --dim: hsl(34, 22%, 30%);
+  --muted: hsl(36, 18%, 42%);
+  --ghost: hsl(40, 36%, 76%);
+  --accent: hsl(36, 100%, 30%);
+  --on-accent: hsl(42, 80%, 96%);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The streetlight beam — the motif that transforms section to section */
+.beam-cone {
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    to bottom,
+    hsla(40, 95%, 60%, 0.34),
+    hsla(40, 95%, 55%, 0.10) 55%,
+    hsla(40, 95%, 55%, 0) 100%
+  );
+  pointer-events: none;
+}
+.beam-pool {
+  background: radial-gradient(
+    ellipse at center,
+    hsla(40, 95%, 58%, 0.38),
+    hsla(40, 95%, 58%, 0) 68%
+  );
+  pointer-events: none;
+}
+
+/* Scroll progress = the beam thread running the length of the town */
+.scroll-beam {
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(to bottom, var(--accent), hsla(40, 90%, 52%, 0.25));
+  box-shadow: 0 0 12px hsla(40, 95%, 58%, 0.65);
+  pointer-events: none;
+}
+
+/* Process nodes light up as the amber path reaches them */
+.process-node {
+  transition:
+    color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    text-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.process-node.is-active {
+  color: var(--accent);
+  text-shadow: 0 0 26px hsla(40, 95%, 58%, 0.55);
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Horizontal premise track: GSAP scrubs it; without motion it scrolls by hand */
+.h-track-wrap { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .lamp, .bob, .shadow-figure, .window-glow, .busy-dot {
+    animation: none;
+  }
+  .word-rise { transform: none; opacity: 1; }
+  .hero-live .word-rise, .hero-live .rise-late { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .loader-fill { animation-duration: 0.01s; }
+  .loader-exit { animation-duration: 0.01s; }
+  .h-track-wrap { overflow-x: visible; }
+  .h-scene { min-height: 0; }
+  .h-track { flex-direction: column !important; width: auto !important; }
+  .h-track > * { width: auto !important; min-height: 0 !important; }
+  .scroll-beam { display: none; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* ---------- Hero badge + process ribbon flow ---------- */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 22s linear infinite; }
+
+/* After the amber ribbon draws itself, a bright segment keeps flowing
+   along it so the band feels alive, like ribbon in wind. */
+@keyframes ribbon-flow {
+  from { stroke-dashoffset: 1610; }
+  to { stroke-dashoffset: 0; }
+}
+.process-flow {
+  animation: ribbon-flow 6.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow { animation: none; }
+  /* Hero cards rest in their slots; process ribbon fully drawn, static */
+  .process-flow { animation: none; opacity: 0 !important; }
+}
+
+/* ---------- Loader tape curls: thick amber ribbon loops in the corners ---------- */
+@keyframes curl-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes curl-sway {
+  from { transform: rotate(-2.5deg) translateY(0); }
+  to { transform: rotate(2.5deg) translateY(10px); }
+}
+.loader-curl {
+  animation: curl-sway 1.6s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+.loader-curl path {
+  stroke-dasharray: 100;
+  animation: curl-draw 0.95s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+}
+
+/* ---------- Crowd section: grey crowd fading into the black ---------- */
+.crowd-fade {
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+}
+
+/* ---------- Process tape: printed repeating text along the band ---------- */
+.tape-text {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-curl { animation: none; }
+  .loader-curl path { animation-duration: 0.01s; }
+}
+
+/* Gentle floats (hero card line itself is invisible by design) */
+@keyframes float-slow {
+  0%, 100% { transform: translate(-50%, 0) rotate(-6deg); }
+  50% { transform: translate(-50%, -7px) rotate(-4deg); }
+}
+.float-slow { animation: float-slow 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .float-slow { animation: none; }
+}
+
+/* ---------- Depth pass: pointer parallax layers in the hero ---------- */
+.hero-scene { --mx: 0; --my: 0; }
+.depth-bg, .depth-cards, .depth-copy, .depth-brak-img, .depth-badge, .depth-nav {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.depth-bg { transform: translate(calc(var(--mx) * -16px), calc(var(--my) * -12px)) scale(1.03); }
+.depth-cards { transform: translate(calc(var(--mx) * 10px), calc(var(--my) * 8px)); }
+.depth-copy { transform: translate(calc(var(--mx) * -12px), calc(var(--my) * -9px)); }
+.depth-brak-img { transform: translate(calc(var(--mx) * 16px), calc(var(--my) * 11px)); }
+.depth-badge { transform: translate(calc(var(--mx) * 26px), calc(var(--my) * 18px)); }
+.depth-nav { transform: translate(calc(var(--mx) * -5px), calc(var(--my) * -3px)); }
+.hero-card { will-change: transform, opacity; }
+
+/* ---------- Nothing static: idle motion for every component ---------- */
+@keyframes idle-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(0.6deg); }
+}
+.idle-float { animation: idle-float 4.6s ease-in-out infinite; }
+
+@keyframes crowd-sway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.8deg); }
+}
+.crowd-sway { animation: crowd-sway 3.8s ease-in-out infinite; }
+
+@keyframes lamp-sway {
+  0%, 100% { transform: rotate(-0.7deg); }
+  50% { transform: rotate(0.7deg); }
+}
+.lamp-sway { transform-origin: 50% 100%; animation: lamp-sway 5.2s ease-in-out infinite; }
+
+@keyframes beam-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+.beam-cone:not(.connect-beam) { animation: beam-pulse 4.5s ease-in-out infinite; }
+
+@keyframes orb-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+.pulse-orb { animation: orb-pulse 5.5s ease-in-out infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 hsla(40, 95%, 55%, 0.55); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 7px hsla(40, 95%, 55%, 0); }
+}
+.pulse-dot { animation: pulse-dot 2.2s ease-in-out infinite; }
+
+/* Printed tape keeps flowing after it unrolls */
+@keyframes tape-flow {
+  from { stroke-dashoffset: 680; }
+  to { stroke-dashoffset: 0; }
+}
+.tape-flow { animation: tape-flow 5s linear infinite; }
+
+/* Stat numbers breathe with a soft amber glow */
+@keyframes stat-glow {
+  0%, 100% { text-shadow: 0 0 0 hsla(40, 95%, 55%, 0); }
+  50% { text-shadow: 0 0 26px hsla(40, 95%, 55%, 0.4); }
+}
+.stat-glow { animation: stat-glow 4.2s ease-in-out infinite; }
+.stat-block { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.stat-block:hover { transform: translateY(-5px); }
+
+/* Nav underline sweep */
+.nav-link { position: relative; padding-bottom: 4px; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after { transform: scaleX(1); transform-origin: left center; }
+
+/* Button shine sweep */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, hsla(0, 0%, 100%, 0.45), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-shine:hover::after { left: 125%; }
+
+/* Process steps lift with depth on hover */
+.process-step {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.process-step:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 56px rgba(0, 0, 0, 0.5);
+}
+
+/* Marquee pauses under the pointer */
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Error / notice bar slides in */
+@keyframes error-in {
+  from { transform: translateY(-14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.error-in { animation: error-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .idle-float, .crowd-sway, .lamp-sway, .pulse-orb, .pulse-dot,
+  .tape-flow, .stat-glow, .error-in { animation: none; }
+  .beam-cone:not(.connect-beam) { animation: none; }
+  .depth-bg, .depth-cards, .depth-copy, .depth-brak-img, .depth-badge, .depth-nav {
+    transform: none;
+    transition: none;
+  }
+  .btn-shine::after { display: none; }
+  .stat-block:hover, .process-step:hover { transform: none; }
+}
+
+/* ---------- Cloud depth layers between sections ---------- */
+
+/* Seam cloud layers: slow constant horizontal drift, distance per layer */
+@keyframes cloud-drift-x {
+  from { transform: translateX(calc(var(--drift, 24px) * -1)); }
+  to { transform: translateX(var(--drift, 24px)); }
+}
+.cloud-drift-x {
+  animation: cloud-drift-x 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-drift-x { animation: none; }
+}
+
+/* Seam layers fade out at their overshoot ends — no clipped edges */
+.seam-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 84%, transparent 99%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 84%, transparent 99%);
+}
+
+/* ---------- Volumetric clouds: grain + billowing ---------- */
+/* Fine noise over each bank so clustered puffs don't read as flat
+   gradient blobs; masked to the bank's soft ellipse. */
+.cloud-bank::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 72%);
+  pointer-events: none;
+}
+/* Gentle billowing: slow breathing scale/opacity on top of drift+parallax */
+@keyframes cloud-billow {
+  0%, 100% { transform: scale(1, 1); opacity: 0.94; }
+  50% { transform: scale(1.045, 1.07); opacity: 1; }
+}
+.cloud-billow {
+  transform-origin: 50% 72%;
+  animation: cloud-billow 9s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-billow { animation: none; }
+}

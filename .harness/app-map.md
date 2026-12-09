@@ -1,0 +1,44 @@
+# Source map
+
+Source files under `~/workspace/ts-spaces/roblox-shorts-online/` when this edit started, with line counts. Files marked `*` are in your context in full.
+
+- AGENTS.md (23 lines) *
+- DATA-PLAN.md (65 lines) *
+- bunfig.toml (13 lines)
+- client/build.mjs (10 lines)
+- client/dist-cvm/assets/brak-cutout-s21bz95j.png (296 KB)
+- client/dist-cvm/assets/poster-duo-1-a66r5b25.jpg (83 KB)
+- client/dist-cvm/assets/poster-duo-2-3dad62yd.jpg (54 KB)
+- client/dist-cvm/assets/poster-grid-1-h3z63q45.jpg (43 KB)
+- client/dist-cvm/assets/poster-grid-2-v0r8x26h.jpg (31 KB)
+- client/dist-cvm/assets/poster-grid-3-b8nc7yvw.jpg (41 KB)
+- client/dist-cvm/assets/poster-grid-4-w1nq0rjg.jpg (54 KB)
+- client/dist-cvm/assets/poster-grid-5-bk7zjbxa.jpg (32 KB)
+- client/dist-cvm/assets/poster-park-mv3jx5yt.jpg (112 KB)
+- client/dist-cvm/index.html (733 KB)
+- client/index.html (18 lines)
+- client/src/App.tsx (2148 lines)
+- client/src/api.ts (20 lines) *
+- client/src/assets/brak-cutout.png (296 KB)
+- client/src/assets/brak-hero-close.jpg (40 KB)
+- client/src/assets/poster-duo-1.jpg (83 KB)
+- client/src/assets/poster-duo-2.jpg (54 KB)
+- client/src/assets/poster-grid-1.jpg (43 KB)
+- client/src/assets/poster-grid-2.jpg (31 KB)
+- client/src/assets/poster-grid-3.jpg (41 KB)
+- client/src/assets/poster-grid-4.jpg (54 KB)
+- client/src/assets/poster-grid-5.jpg (32 KB)
+- client/src/assets/poster-park.jpg (112 KB)
+- client/src/globals.d.ts (3 lines)
+- client/src/main.tsx (28 lines)
+- client/src/studio.ts (399 lines)
+- client/src/theme.css (504 lines) *
+- client/tsconfig.json (15 lines)
+- drizzle/0001_initial.sql (5 lines)
+- drizzle/0002_projects_replace_entries.sql (11 lines)
+- package.json (31 lines)
+- server/src/actions.ts (135 lines) *
+- server/src/schema.ts (17 lines) *
+- server/tsconfig.json (14 lines)
+- space.json (9 lines) *
+- tsconfig.base.json (24 lines)
