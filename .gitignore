@@ -1,0 +1,7 @@
+node_modules/
+.bun-cache/
+.harness/
+app.db-shm
+app.db-wal
+*.tsbuildinfo*
+.DS_Store

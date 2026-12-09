@@ -1,8 +1,0 @@
-{
-  "schema_version": "hatch.probe_ui_session.v1",
-  "socket": "/home/hatch/workspace/ts-spaces/roblox-shorts-online/.harness/probe-ui/sock",
-  "slug": "roblox-shorts-online",
-  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-592335e2-fb20-4b57-8f10-bffaeb65606e/",
-  "audit_session_id": "b621bae5-bcad-485b-becb-640f9ae86582",
-  "pid": 2135
-}
